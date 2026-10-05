@@ -23,6 +23,11 @@ Parses and resolves one or more DTCG token files (aliases are resolved across fi
 than one is given) and renders the result to an SVG token graph, or to [Mermaid](#mermaid-output)
 text. If one of the files is a [resolver](#resolver-files), it drives the merge.
 
+The SVG is a standalone diagram sized to its content: tokens that reference nothing on the left,
+each other token one column right of the deepest token it references, an arrow per alias (dashed
+and named for a composite member), a swatch beside color tokens and each token's `$type`. Its
+colors are concrete, so it renders the same in a browser, an editor or an image converter.
+
 ```sh
 dtgraph render tokens.json -o graph.svg
 dtgraph render color.json typography.json -o graph.svg

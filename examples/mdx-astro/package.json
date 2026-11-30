@@ -13,7 +13,7 @@
     "@astrojs/mdx": "8.1.6",
     "@dtgraph/core": "workspace:^",
     "@dtgraph/mdx": "workspace:^",
-    "astro": "7.4.12"
+    "astro": "7.4.13"
   },
   "engines": {
     "node": ">=20"

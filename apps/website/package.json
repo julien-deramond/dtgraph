@@ -19,13 +19,13 @@
     "@dtgraph/core": "workspace:^",
     "@dtgraph/mdx": "workspace:^",
     "@dtgraph/viewer": "workspace:^",
-    "astro": "7.4.12"
+    "astro": "7.4.13"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "jsdom": "31.0.1",
     "typescript": "6.0.3",
-    "vitest": "5.1.0"
+    "vitest": "5.1.1"
   },
   "engines": {
     "node": ">=20"

@@ -58,12 +58,18 @@ Publishable packages (`dtgraph`, `@dtgraph/core`, `@dtgraph/mdx`, `@dtgraph/stor
    updates a `chore: version packages` pull request that bumps versions and updates
    changelogs.
 3. Merging that pull request triggers the same workflow again; this time, with no
-   changesets left pending, it publishes the updated packages to npm and tags the
-   release on GitHub.
+   changesets left pending, it stages the updated packages on npm
+   ([staged publishing](https://docs.npmjs.com/staged-publishing), `stagedPublishing` in
+   `.changeset/config.json`) and tags the release on GitHub. Nothing goes live on npm yet:
+   a maintainer approves each staged package, with 2FA, on npmjs.com or with
+   `npm stage approve <stage-id>` (the stage ids are in the workflow log). The GitHub
+   releases exist from the moment the packages are staged, so approve soon after the run.
 4. Publishing authenticates to npm via [trusted publishing](https://docs.npmjs.com/trusted-publishers/)
    (OIDC) — there is no long-lived npm token stored in this repository. Each publishable
    package must have a trusted publisher configured on npmjs.com for this repository and
-   the `release.yml` workflow before its first release.
+   the `release.yml` workflow before its first release. With staged publishing, that
+   trusted publisher can be set to stage-only, so the workflow can never publish
+   directly.
 
 ## Labels
 

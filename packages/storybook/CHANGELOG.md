@@ -1,5 +1,13 @@
 # @dtgraph/storybook
 
+## 0.2.1
+
+### Patch Changes
+
+- Updated dependencies [[`83e9839`](https://github.com/julien-deramond/dtgraph/commit/83e9839a366d0b69d1376481357260dfa12ee7a0)]:
+  - @dtgraph/core@0.2.0
+  - @dtgraph/viewer@0.5.2
+
 ## 0.2.0
 
 ### Minor Changes

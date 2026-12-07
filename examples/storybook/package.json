@@ -14,16 +14,16 @@
   },
   "devDependencies": {
     "@deramond.dev/storybook": "^0.1.1",
-    "@deramond.dev/tokens": "^0.5.0",
+    "@deramond.dev/tokens": "^0.6.0",
     "@dtgraph/core": "workspace:^",
     "@dtgraph/storybook": "workspace:^",
     "@dtgraph/viewer": "workspace:^",
-    "@storybook/react-vite": "10.6.8",
-    "@types/react": "19.3.0",
+    "@storybook/react-vite": "10.6.9",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "storybook": "10.6.8",
+    "storybook": "10.6.9",
     "typescript": "6.0.3",
-    "vite": "8.3.8"
+    "vite": "8.4.0"
   },
   "engines": {
     "node": ">=20"

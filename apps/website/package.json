@@ -14,8 +14,8 @@
   },
   "dependencies": {
     "@astrojs/mdx": "8.1.6",
-    "@deramond.dev/astro": "^0.17.1",
-    "@deramond.dev/tokens": "^0.5.0",
+    "@deramond.dev/astro": "^0.18.2",
+    "@deramond.dev/tokens": "^0.6.0",
     "@dtgraph/core": "workspace:^",
     "@dtgraph/mdx": "workspace:^",
     "@dtgraph/viewer": "workspace:^",
@@ -25,7 +25,7 @@
     "@astrojs/check": "0.9.12",
     "jsdom": "31.0.1",
     "typescript": "6.0.3",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=20"

@@ -53,7 +53,8 @@ Options:
   --fence                           with --format mermaid: wrap the diagram in a
                                     ```mermaid code fence
   --full-paths                      with --format mermaid: label nodes with
-                                    their full token path, not the last segment
+                                    their full token path, not their path in
+                                    their group
   -h, --help                        display help for command
 ```
 
@@ -73,8 +74,8 @@ from plain text, so `--format mermaid` gives a token graph you can paste where a
 have to be hosted. It is a `flowchart LR` with one subgraph per top-level group, alias edges as
 solid arrows (`-->`) and composite-member edges as dotted arrows labeled with the member
 (`-.->|"color"|` on a `border` token), each pointing from the token that references to the token
-referenced. Nodes are labeled with their last path segment, or their full path with
-`--full-paths`; `--fence` wraps the diagram in a ` ```mermaid ` block ready to paste into
+referenced. Nodes are labeled with their path inside their top-level group (`primary.background`
+in the `button` subgraph), or their full path with `--full-paths`; `--fence` wraps the diagram in a ` ```mermaid ` block ready to paste into
 Markdown:
 
 ````md
@@ -85,7 +86,7 @@ flowchart LR
     t_color_gray_900_1wsdqwv["gray-900"]
   end
   subgraph g_button_is7gq9 ["button"]
-    t_button_primary_background_1a2512d["background"]
+    t_button_primary_background_1a2512d["primary.background"]
     t_button_border_17x9zsf["border"]
   end
   t_button_primary_background_1a2512d --> t_color_blue_500_1bllcy0

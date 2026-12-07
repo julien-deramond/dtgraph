@@ -57,7 +57,7 @@ describe('renderTokenGraphToMermaid', () => {
       expect.stringMatching(/^ {2}subgraph g_border_\w+ \["border"\]$/),
     ]);
     expect(lines.filter((line) => line.trim() === 'end')).toHaveLength(2);
-    // Tokens sit in their group's subgraph, labeled by their last path segment.
+    // Tokens sit in their group's subgraph, labeled by their path inside the group.
     const colorGroup = lines.slice(1, lines.indexOf('  end'));
     expect(colorGroup).toEqual([
       expect.stringMatching(/subgraph/),
@@ -92,6 +92,18 @@ describe('renderTokenGraphToMermaid', () => {
 
     expect(mermaid).toContain(`${idOf(mermaid, 'accent')} --> ${brand}`);
     expect(mermaid).toContain(`${idOf(mermaid, 'focus')} -.-> ${brand}`);
+  });
+
+  it('labels deeper tokens with their path inside the group, so equal last segments stay apart', () => {
+    const mermaid = renderTokenGraphToMermaid(
+      buildTokenGraph(
+        [token(['button', 'primary', 'text']), token(['button', 'secondary', 'text'])],
+        [],
+      ),
+    );
+
+    expect(mermaid).toMatch(/^ {4}t_button_primary_text_\w+\["primary\.text"\]$/m);
+    expect(mermaid).toMatch(/^ {4}t_button_secondary_text_\w+\["secondary\.text"\]$/m);
   });
 
   it('labels nodes with their full path when fullPaths is set', () => {

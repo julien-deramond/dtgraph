@@ -38,7 +38,7 @@ dtgraph render tokens.json --format mermaid --fence   # paste the output into a 
 | `-c, --context <modifier=context>` | With a resolver: select a modifier context (repeatable, or comma-separated) |
 | `--format <format>`               | `svg` (default) or `mermaid`                                            |
 | `--fence`                         | With `--format mermaid`: wrap the diagram in a ` ```mermaid ` code fence |
-| `--full-paths`                    | With `--format mermaid`: label nodes with their full token path, not the last segment |
+| `--full-paths`                    | With `--format mermaid`: label nodes with their full token path, not their path in their group |
 
 #### Mermaid output
 
@@ -55,7 +55,7 @@ flowchart LR
     t_color_gray_900_1wsdqwv["gray-900"]
   end
   subgraph g_button_is7gq9 ["button"]
-    t_button_primary_background_1a2512d["background"]
+    t_button_primary_background_1a2512d["primary.background"]
     t_button_border_17x9zsf["border"]
   end
   t_button_primary_background_1a2512d --> t_color_blue_500_1bllcy0

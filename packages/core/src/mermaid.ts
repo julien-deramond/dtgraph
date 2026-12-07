@@ -72,8 +72,8 @@ function createIdAllocator(prefix: string): (key: string) => string {
 
 export interface RenderTokenGraphToMermaidOptions {
   /**
-   * Label each node with its full dotted path (`color.brand.primary`) instead of its last path
-   * segment (`primary`). Defaults to `false`.
+   * Label each node with its full dotted path (`button.primary.text`) instead of its path inside
+   * its top-level group (`primary.text`, shown in the `button` subgraph). Defaults to `false`.
    */
   fullPaths?: boolean;
 }
@@ -82,7 +82,8 @@ export interface RenderTokenGraphToMermaidOptions {
  * Render a `TokenGraph` to Mermaid flowchart text, for pasting where Mermaid renders natively
  * (GitHub and GitLab Markdown, Notion, most docs tools): a `flowchart LR` with one `subgraph` per
  * top-level group, alias edges as `-->` and composite-member edges as dotted `-.->` arrows
- * labeled with the member. Edges point from the aliasing token to the token it references.
+ * labeled with the member. Nodes are labeled with their path inside their top-level group, or their
+ * full path with `fullPaths`. Edges point from the aliasing token to the token it references.
  * Root-level tokens sit outside any subgraph, and edges to tokens missing from the graph are
  * skipped.
  *
@@ -121,7 +122,9 @@ export function renderTokenGraphToMermaid(
     const key = pathKey(node.path);
     const id = tokenId(key);
     ids.add(key);
-    const label = fullPaths ? key : (node.path[node.path.length - 1] ?? '');
+    // Inside a subgraph the group's name is already on screen, so the label drops it; the rest of
+    // the path keeps two tokens with the same last segment (`primary.text`, `secondary.text`) apart.
+    const label = fullPaths || node.path.length < 2 ? key : pathKey(node.path.slice(1));
     return `${indent}${id}["${escapeMermaidLabel(label)}"]`;
   };
 

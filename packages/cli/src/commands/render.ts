@@ -24,7 +24,7 @@ export interface RenderCommandOptions {
 }
 
 export interface RenderMermaidOptions extends LoadTokenGraphOptions {
-  /** Label nodes with their full dotted path instead of their last path segment. */
+  /** Label nodes with their full dotted path instead of their path inside their top-level group. */
   fullPaths?: boolean;
   /** Wrap the diagram in a fenced ```` ```mermaid ```` block, ready to paste into Markdown. */
   fence?: boolean;
@@ -72,7 +72,7 @@ export function registerRenderCommand(program: Command): void {
     .option('--fence', 'with --format mermaid: wrap the diagram in a ```mermaid code fence')
     .option(
       '--full-paths',
-      'with --format mermaid: label nodes with their full token path, not the last segment',
+      'with --format mermaid: label nodes with their full token path, not their path in their group',
     )
     .action(async (files: string[], options: RenderCommandOptions) => {
       const format = options.format ?? 'svg';

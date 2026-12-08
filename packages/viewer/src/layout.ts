@@ -1,3 +1,4 @@
+import { computeDependencyLevels, layeredColumns } from '@dtgraph/core';
 import { circular } from 'graphology-layout';
 import forceAtlas2, { type ForceAtlas2Settings } from 'graphology-layout-forceatlas2';
 
@@ -206,56 +207,34 @@ export function viewerExtent(graph: ViewerGraph): Extent | undefined {
 /**
  * Dependency level of every node: 0 for tokens that reference nothing (primitives and isolates),
  * else one more than the deepest token they reference. The graph is acyclic by construction;
- * a visited set still guards the walk.
+ * a visited set still guards the walk. Shared with core's static SVG renderer
+ * (`computeDependencyLevels`).
  */
 export function dependencyLevels(graph: ViewerGraph): Map<string, number> {
-  const levels = new Map<string, number>();
-  const visiting = new Set<string>();
-  const level = (node: string): number => {
-    const known = levels.get(node);
-    if (known !== undefined) return known;
-    if (visiting.has(node)) return 0;
-    visiting.add(node);
-    let result = 0;
-    for (const target of graph.outNeighbors(node)) result = Math.max(result, level(target) + 1);
-    visiting.delete(node);
-    levels.set(node, result);
-    return result;
-  };
-  graph.forEachNode((node) => level(node));
-  return levels;
+  return computeDependencyLevels(graph.nodes(), (node) => graph.outNeighbors(node));
 }
 
 /**
  * A tidy left-to-right layout for small graphs: primitives in the left column, each consumer
  * one column right of the deepest token it references, rows ordered by group then path so
  * related tokens sit together. With a couple dozen tokens this reads like a diagram, where a
- * force layout would just scatter them.
+ * force layout would just scatter them. The columns are core's `layeredColumns`, the same ones
+ * the static SVG renderer draws.
  */
 export function layoutLayered(graph: ViewerGraph): void {
-  const levels = dependencyLevels(graph);
-  const columns = new Map<number, string[]>();
-  graph.forEachNode((node) => {
-    const l = levels.get(node) ?? 0;
-    const column = columns.get(l);
-    if (column === undefined) columns.set(l, [node]);
-    else column.push(node);
-  });
+  const columns = layeredColumns(dependencyLevels(graph), (node) =>
+    graph.getNodeAttribute(node, 'group'),
+  );
   const columnGap = 1;
   const rowGap = 0.3;
-  for (const [l, nodes] of columns) {
-    nodes.sort((a, b) => {
-      const ga = graph.getNodeAttribute(a, 'group');
-      const gb = graph.getNodeAttribute(b, 'group');
-      return ga === gb ? a.localeCompare(b) : ga.localeCompare(gb);
-    });
+  columns.forEach((nodes, l) => {
     nodes.forEach((node, index) => {
       graph.mergeNodeAttributes(node, {
         x: l * columnGap,
         y: (index - (nodes.length - 1) / 2) * rowGap,
       });
     });
-  }
+  });
 }
 
 /**

@@ -33,6 +33,11 @@ files it references.
 Parses and resolves one or more DTCG token files (aliases resolve across files when more than
 one is given) and renders the result to an SVG token graph, or to [Mermaid](#mermaid-output) text.
 
+The SVG is a standalone diagram sized to its content: tokens that reference nothing on the left,
+each other token one column right of the deepest token it references, an arrow per alias (dashed
+and named for a composite member), a swatch beside color tokens and each token's `$type`. Its
+colors are concrete, so it renders the same in a browser, an editor or an image converter.
+
 ```
 Usage: dtgraph render [options] <files...>
 

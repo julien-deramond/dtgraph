@@ -147,8 +147,9 @@ const svg = renderViewerGraphToSvg(graph, { theme: 'dark' });
 ```
 
 `renderTokenGraphToSvg` in [`@dtgraph/core`](../core#readme) is a different picture for a
-different job: a dependency-free list rendering, one row per token, with no layout step. That is
-what the CLI's `dtgraph render` and `<TokenGraph />` in static mode write.
+different job: a dependency-free, printable diagram with every token labelled, laid out in the
+same columns as the viewer's small-graph layout (`computeDependencyLevels` and `layeredColumns`,
+which both use). That is what the CLI's `dtgraph render` and `<TokenGraph />` in static mode write.
 
 ## Where it is running
 

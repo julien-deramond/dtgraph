@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef } from 'react';
-import { useParameter } from 'storybook/manager-api';
-import { useTheme } from 'storybook/theming';
+import { useParameter, useStorybookState } from 'storybook/manager-api';
 
 import type { TokenGraph } from '@dtgraph/core';
 import { injectViewerStyles, mountTokenGraphViewer } from '@dtgraph/viewer';
@@ -51,10 +50,9 @@ function useTokenGraphViewer(
  */
 export function Panel(): React.ReactElement {
   const parameter = useParameter<DtgraphParameter | undefined>(PARAM_KEY, undefined);
-  // Storybook's converted theme carries `base: 'light' | 'dark'` (typed loosely here to avoid
-  // depending on the theming package's type surface).
-  const managerTheme: ViewerTheme =
-    (useTheme() as { base?: string }).base === 'light' ? 'light' : 'dark';
+  // The manager's theme lives in its state on Storybook 10 and 11 alike; `storybook/theming` no
+  // longer types `useTheme` in 11, and its replacement `storybook/theming/emotion` is 11 only.
+  const managerTheme: ViewerTheme = useStorybookState().theme.base === 'light' ? 'light' : 'dark';
   const theme = parameter?.theme ?? managerTheme;
   const container = useRef<HTMLDivElement>(null);
 

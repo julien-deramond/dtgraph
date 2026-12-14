@@ -58,7 +58,7 @@
   "peerDependencies": {
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0",
-    "storybook": "^10.0.0"
+    "storybook": "^10.0.0 || ^11.0.0"
   },
   "devDependencies": {
     "@types/react": "19.3.3",

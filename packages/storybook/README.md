@@ -11,7 +11,7 @@ and [`@dtgraph/viewer`](../viewer#readme).
 npm install --save-dev @dtgraph/storybook
 ```
 
-Requires `storybook@^10.0.0`. Add it to your `.storybook/main.ts`:
+Requires `storybook@^10.0.0` or `storybook@^11.0.0`. Add it to your `.storybook/main.ts`:
 
 ```ts
 import type { StorybookConfig } from '@storybook/react-vite'; // or your framework of choice

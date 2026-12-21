@@ -18,12 +18,12 @@
     "@dtgraph/core": "workspace:^",
     "@dtgraph/storybook": "workspace:^",
     "@dtgraph/viewer": "workspace:^",
-    "@storybook/react-vite": "11.0.2",
+    "@storybook/react-vite": "11.0.5",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "storybook": "11.0.2",
+    "storybook": "11.0.5",
     "typescript": "6.0.3",
-    "vite": "8.4.1"
+    "vite": "8.4.2"
   },
   "engines": {
     "node": ">=20"

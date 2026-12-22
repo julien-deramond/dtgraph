@@ -43,6 +43,26 @@ A path relative to the importing file itself (e.g. via `import.meta.url`) is **n
 here — Astro bundles and relocates frontmatter scripts at build time, which breaks paths
 resolved that way in the production build even though they may appear to work in `astro dev`.
 
+## Static mode
+
+Without `interactive`, the component inlines a diagram drawn at build time, with no client
+JavaScript: tokens that reference nothing in the left column, each other token one column right
+of the deepest token it references, an arrow for every alias (dashed and named for a composite
+member), a swatch beside color tokens and a chip with each `$type`. Its colors are concrete (dark
+text on white), so it reads the same anywhere; set any of these custom properties on the page or
+a wrapper to retheme it:
+
+```css
+.my-docs {
+  --dtgraph-bg: #0a0c11; /* canvas, and the box behind each label */
+  --dtgraph-fg: #e6e8ec; /* token paths */
+  --dtgraph-muted: #8f929a; /* $type chips, member names, dots */
+  --dtgraph-line: #292c33; /* chip and swatch outlines */
+  --dtgraph-alias: #3ab9bf; /* alias arrows */
+  --dtgraph-composite: #c78fef; /* composite-member arrows */
+}
+```
+
 ## Interactive mode
 
 Add `interactive` to get the `@dtgraph/viewer` map instead of the static SVG: a WebGL canvas

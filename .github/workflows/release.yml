@@ -43,7 +43,7 @@ jobs:
       # id-token permission above. Each published package must have a matching trusted
       # publisher configured on npmjs.com for this repo and this workflow file.
       - name: Create release pull request or publish to npm
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           publish-script: pnpm changeset publish
           commit-message: 'chore: version packages'

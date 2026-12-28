@@ -39,7 +39,7 @@
     "astro": ">=5.0.0"
   },
   "devDependencies": {
-    "astro": "7.5.1",
+    "astro": "7.5.2",
     "vitest": "5.1.2"
   },
   "engines": {
